@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A New Year wish for you</title>
+<meta name="claude:search" content="A magical New Year 2027 surprise for a best friend. Tap a gift to see the friend's name written in fireworks, release wish lanterns, flip quote cards. Sunset night sky style.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;800&family=Pacifico&family=Kalam&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);--a:#140b3a;--b:#5b1e6e;--c:#e0517a;--ink:#fff7e8;--gold:#ffd166}
+*{box-sizing:inherit}
+body{margin:0;min-height:100vh;background:linear-gradient(var(--a),var(--b) 65%,var(--c)) fixed var(--a);color:var(--ink);font:500 1.1rem/1.5 "Baloo 2",system-ui,sans-serif;text-align:center}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+main{position:relative;max-width:34rem;margin:auto;padding:2rem 1.2rem 4rem}
+h1,h2{font-family:Pacifico,cursive;font-weight:400;line-height:1.4;overflow-wrap:anywhere;text-shadow:0 0 24px var(--c)}
+h1{font-size:clamp(2.2rem,10vw,3.8rem);margin:.4em 0}
+button,input{font:inherit;border-radius:2rem;padding:.6rem 1.3rem;border:2px solid var(--gold)}
+button{background:var(--gold);color:#2b0f45;font-weight:800;cursor:pointer}
+input{background:#0004;color:var(--ink);width:100%;margin:.3rem 0}
+#gift{background:none;border:0;font-size:9rem;animation:w 1.6s infinite;margin-top:8vh}
+@keyframes w{0%,70%,100%{transform:rotate(0)}76%{transform:rotate(-10deg)}88%{transform:rotate(10deg)}}
+.stage{height:40vh}
+.card{display:block;width:100%;min-height:11rem;margin:1rem 0 2rem;background:var(--ink);color:#2b0f45;border-radius:1.2rem;padding:1.5rem;font-size:1.4rem;box-shadow:0 0 40px #ffd16666;transition:transform .25s}
+.card.turn{transform:rotateY(90deg)}
+.lan{position:fixed;bottom:-6rem;width:4.6rem;padding:.8rem .2rem;border-radius:45% 45% 25% 25%;background:radial-gradient(circle at 50% 80%,#fff3b0,#ff8c42);color:#3a1020;font-size:.8rem;line-height:1.1;box-shadow:0 0 30px #ff8c42;animation:up 9s linear forwards;pointer-events:none}
+@keyframes up{to{transform:translate(2rem,-125vh)}}
+[hidden]{display:none}
+button{transition:transform .15s,box-shadow .15s}button:hover{box-shadow:0 0 20px var(--gold)}button:active{transform:scale(.95)}
+:focus-visible{outline:3px solid #7ee8fa;outline-offset:3px}
+.step{animation:in .6s}@keyframes in{from{opacity:0;transform:scale(.92)}}
+@media(prefers-reduced-motion:reduce){.step{animation:none}}
+.moon{position:fixed;top:5vh;right:7vw;width:4.5rem;height:4.5rem;border-radius:50%;box-shadow:-1.1rem .7rem 0 #ffe9a8;transform:rotate(-10deg);filter:drop-shadow(0 0 14px #ffd166)}
+.city{position:fixed;bottom:0;left:0;right:0;height:16vh;background:#0d0626;clip-path:polygon(0 100%,0 45%,8% 45%,8% 20%,16% 20%,16% 60%,25% 60%,25% 5%,32% 5%,32% 50%,43% 50%,43% 30%,52% 30%,52% 65%,60% 65%,60% 15%,69% 15%,69% 55%,78% 55%,78% 35%,88% 35%,88% 10%,94% 10%,94% 50%,100% 50%,100% 100%)}
+.star{position:fixed;width:3px;height:3px;border-radius:50%;background:#fff;animation:tw 2s infinite alternate}
+@keyframes tw{to{opacity:.1}}
+main{padding-bottom:20vh!important}
+#scratch{position:relative;margin:1rem 0 2rem;border-radius:1.2rem;overflow:hidden;border:3px dashed var(--gold);padding:2.5rem 1rem;font:1.5rem/1.6 Pacifico,cursive;user-select:none}
+#foil{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:pointer;pointer-events:auto}
+@media(prefers-reduced-motion:reduce){.star{animation:none}}
+@media(prefers-reduced-motion:reduce){#gift{animation:none}}
+@media(max-width:600px){body{overflow-x:hidden;font-size:1.05rem}main{padding-left:1rem;padding-right:1rem}.moon{width:2.8rem;height:2.8rem;top:2vh;right:5vw;box-shadow:-.7rem .45rem 0 #ffe9a8}button{min-height:48px;touch-action:manipulation}#gift{font-size:7.5rem}h2{font-size:1.4rem}.card{font-size:1.2rem}#scratch{font-size:1.25rem}.city{height:10vh}}
+#letter{font:1.15rem/1.8 Kalam,cursive;animation:in .7s}
+.petal{position:fixed;top:-2rem;pointer-events:none;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(4rem,110vh) rotate(360deg)}}
+#dots{display:flex;gap:.5rem;justify-content:center}#dots i{width:.6rem;height:.6rem;border-radius:50%;background:#fff4}#dots i.on{background:#ffd166}
+@media(prefers-reduced-motion:reduce){.petal{display:none}}
+.card,#scratch{font-family:Kalam,cursive}
+#letter{background:repeating-linear-gradient(#fff7e8 0 2rem,#e6cfc0 2rem calc(2rem + 1px))!important;line-height:2rem!important}#letter p{line-height:2rem}
+.step>*{margin-top:1.6rem;margin-bottom:1.6rem}
+.step>p>button,#yes,#no,.step~button{min-height:52px}
+#fly,#boom,#song,#yes,.step~button{display:block;width:100%;max-width:20rem;margin:.8rem auto}
+#no{display:block;width:100%;max-width:12rem;margin:.8rem auto}
+#no[hidden]{display:none}
+</style></head><body>
+<div class="moon"></div><div class="city"></div>
+<canvas id="c"></canvas>
+<main>
+<section id="start"><h1 id="hi">Psst, Robab…</h1><p>Something is waiting for you.</p><button id="gift" aria-label="Open your gift">🎁</button><p>Tap the gift</p></section>
+<section id="wish" hidden>
+<div class="stage"></div>
+<h1 id="title">Happy New Year, Robab!</h1>
+
+<p style="font-size:1.35rem">I hope you stay healthy and happy all year.</p>
+<p id="count"></p>
+<h2>Little notes for you</h2>
+<button class="card" id="q" aria-live="polite">Tap me 💌</button>
+<p>👆 Tap the card to see the next note</p>
+<h2>Scratch for a secret</h2>
+<div id="scratch">You are my favourite chapter of 2026 💛<canvas id="foil" width="600" height="220" aria-label="Scratch to reveal"></canvas></div>
+<p><button id="song">Play celebration tune 🎵</button></p>
+<h2>A letter for you</h2>
+<p><button onclick="document.getElementById('letter').hidden=false;this.parentNode.hidden=true" style="background:none;border:0;font-size:7rem;line-height:1.2" aria-label="Open secret letter">✉️</button><br>Tap the envelope to open your secret letter</p>
+<div id="letter" hidden style="background:#fff7e8;color:#2b0f45;border-radius:1.2rem;padding:.5rem 1.4rem;margin:1rem 0 2rem;text-align:left" lang="hi-Latn">
+<p>Robab, I still remember how you’d drop by when you were bored. I miss that. Sorry if I hurt you.</p>
+<p>No overthinking and no drama. Just best wishes for 2027 from my side. 💛</p>
+</div>
+<h2>Send a wish to the sky</h2>
+<input id="w" maxlength="30" placeholder="My wish for 2027" aria-label="Your wish">
+<p><button id="fly">Release lantern 🏮</button> <button id="boom">More fireworks 🎆</button></p>
+<h2>Am I still your favourite, Ammujan? 🥺</h2>
+<div style="min-height:22rem"><p id="tease">Don’t even try No 😜</p><button id="yes">Yes 💛</button> <button id="no" style="position:relative">No 🙈</button><p id="ans" aria-live="polite"></p></div>
+</section>
+<script>
+const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const to='Robab',by='';
+const c=$('c'),x=c.getContext('2d'),cols=['#ffd166','#ff6f91','#7ee8fa','#fff7e8','#b5ff7d'];
+let sparks=[],dots=[];
+const pick=()=>cols[Math.random()*cols.length|0];
+function size(){c.width=innerWidth;c.height=innerHeight}size();addEventListener('resize',size);
+function burst(a=Math.random()*c.width,b=Math.random()*c.height*.6){const col=pick();for(let i=0;i<70;i++){const r=Math.random()*6.28,v=Math.random()*5+1;sparks.push({x:a,y:b,u:Math.cos(r)*v,v:Math.sin(r)*v,l:70,col})}}
+function write(text){const o=document.createElement('canvas');o.width=c.width;o.height=c.height;const g=o.getContext('2d');
+let s=110;g.font=`800 ${s}px "Baloo 2",sans-serif`;s=Math.min(s,s*c.width*.88/g.measureText(text).width);g.font=`800 ${s}px "Baloo 2",sans-serif`;g.textAlign='center';g.fillText(text,c.width/2,c.height*.26);
+const d=g.getImageData(0,0,o.width,o.height).data;dots=[];for(let y=0;y<o.height;y+=5)for(let i=0;i<o.width;i+=5)if(d[(y*o.width+i)*4+3]>128)dots.push({x:c.width/2,y:c.height,tx:i,ty:y,col:pick()})}
+function draw(){x.clearRect(0,0,c.width,c.height);
+const fade=Math.max(0,1-scrollY/200);
+for(const d of dots){d.x+=(d.tx-d.x)*(calm?1:.05);d.y+=(d.ty-d.y)*(calm?1:.05);x.globalAlpha=fade;x.fillStyle=d.col;x.fillRect(d.x+Math.random(),d.y+Math.random(),3,3)}
+sparks=sparks.filter(d=>d.l-->0);for(const d of sparks){d.x+=d.u;d.y+=d.v;d.u*=.98;d.v+=.05;x.globalAlpha=d.l/70;x.fillStyle=d.col;x.fillRect(d.x,d.y,3,3)}
+requestAnimationFrame(draw)}draw();
+const show=()=>{for(let i=0;i<(calm?0:7);i++)setTimeout(burst,i*300)};
+$('gift').onclick=()=>{$('start').hidden=true;$('wish').hidden=false;scrollTo(0,0);write(to||'Bestie');show()};
+$('boom').onclick=show;
+addEventListener('pointerdown',e=>{if(!calm&&!e.target.closest('button,input'))burst(e.clientX,e.clientY)});
+const quotes=['I hope your dreams get a little closer this year.','Calendars change. My favourite person to annoy doesn’t.','You’ve already come through hard days. 2027 is yours.','You are stronger than you think.'];
+let n=0;$('q').onclick=()=>{const q=$('q');q.classList.add('turn');setTimeout(()=>{q.textContent=quotes[n];n=(n+1)%quotes.length;q.classList.remove('turn')},250)};
+$('fly').onclick=()=>{const l=document.createElement('div');l.className='lan';l.textContent=$('w').value||'Joy';l.style.left=10+Math.random()*65+'vw';document.body.append(l);setTimeout(()=>l.remove(),9000);$('w').value=''};
+function tick(){const s=Math.floor((new Date(2027,0,1)-new Date())/1000);
+$('count').textContent=s>0?`Midnight in ${Math.floor(s/86400)}d ${Math.floor(s/3600)%24}h ${Math.floor(s/60)%60}m ${s%60}s`:'2027 is here! 🎉'}
+tick();setInterval(tick,1000);
+for(let i=0;i<60;i++){const s=document.createElement('i');s.className='star';s.style.cssText=`left:${Math.random()*100}vw;top:${Math.random()*75}vh;animation-delay:${Math.random()*2}s`;document.body.prepend(s)}
+const f=$('foil'),g=f.getContext('2d');
+g.fillStyle='#d9a441';g.fillRect(0,0,600,220);g.fillStyle='#2b0f45';g.font='800 36px sans-serif';g.textAlign='center';g.fillText('✨ Scratch here ✨',300,122);
+let rubs=0;
+f.onpointermove=f.onpointerdown=e=>{const r=f.getBoundingClientRect();g.globalCompositeOperation='destination-out';g.beginPath();g.arc((e.clientX-r.left)*600/r.width,(e.clientY-r.top)*220/r.height,34,0,7);g.fill();if(++rubs===60){f.hidden=true;show()}};
+f.tabIndex=0;f.onkeydown=e=>{if(e.key==='Enter'){f.hidden=true;show()}};
+let ac;
+const steps=[];for(const el of [...$('wish').children]){if(!steps.length||el.tagName==='H2'){const d=document.createElement('div');d.className='step';$('wish').append(d);steps.push(d)}steps.at(-1).append(el)}
+const next=document.createElement('button');$('wish').append(next);let at=0;
+const pips=document.createElement('div');pips.id='dots';pips.setAttribute('aria-hidden','true');steps.forEach(()=>pips.append(document.createElement('i')));$('wish').prepend(pips);
+function go(i){[...pips.children].forEach((d,j)=>d.className=j===i?'on':'');at=i;steps.forEach((s,j)=>s.hidden=j!==i);next.textContent=i<steps.length-1?'Next surprise ✨':'Watch it again 🔁';scrollTo(0,0)}
+next.onclick=()=>{const i=(at+1)%steps.length;go(i);dots=[];if(!i)write(to||'Bestie');show()};go(0);
+let waiting=Date.now()<new Date(2027,0,1);setInterval(()=>{if(waiting&&Date.now()>=new Date(2027,0,1)){waiting=false;for(let i=0;i<4;i++)setTimeout(show,i*2500)}},1000);
+$('song').onclick=()=>{ac=ac||new AudioContext();ac.resume();[523,659,784,1047,784,1047,1319].forEach((hz,i)=>{const o=ac.createOscillator(),v=ac.createGain(),t=ac.currentTime+i*.22;o.frequency.value=hz;v.gain.setValueAtTime(.2,t);v.gain.exponentialRampToValueAtTime(.001,t+.6);o.connect(v).connect(ac.destination);o.start(t);o.stop(t+.6)});show()};
+const no=$('no');let side=1,tries=0;
+const teases=['Arre, pakdo mujhe! 🏃','Soch lo ek baar 🤨','Galat button hai ye 😅','Thak gaye? Yes dabao 😌'];
+const run=()=>{$('tease').textContent=teases[tries++%teases.length];side=-side;no.style.left=side*(8+Math.random()*10)+'vw';no.style.top=(20+Math.random()*150)+'px'};
+no.onpointerenter=no.onpointerdown=no.onclick=run;
+$('yes').onclick=()=>{$('ans').textContent='Yayy! You’re my favourite too 🤗';no.hidden=true;show()};
+next.addEventListener('click',()=>{$('ans').textContent='';no.hidden=false;no.style.left=no.style.top='';tries=0;$('tease').textContent='Don’t even try No 😜'});
+const END=Date.parse('2027-01-01T23:59:59+05:30');
+function expire(){if(Date.now()<=END||$('gone'))return;document.querySelector('main').remove();const p=document.createElement('p');p.id='gone';p.style.cssText='position:relative;padding:35vh 1rem;font-size:1.5rem';p.textContent='Happy New Year';document.body.append(p)}
+expire();setInterval(expire,1000);
+</script></body></html>
